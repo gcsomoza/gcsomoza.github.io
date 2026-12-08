@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene Christian | Kanban</title>
+    <link rel="stylesheet" href="/styles.css?v=2.0.1">
+    <style>
+        :root {
+            --border-color: #ccc;
+            --bg-color: #fff;
+            --task-count-bgcolor: #1e9ff2;
+            --task-count-color: white;
+            --priority-high-bgcolor: #ff4961;
+            --priority-high-color: white;
+            --priority-medium-bgcolor: #ff9149;
+            --priority-medium-color: white;
+            --priority-low-bgcolor: #6b6f82;
+            --priority-low-color: white;
+        }
+
+        .kanban tbody tr td {
+            vertical-align: top;
+        }
+        /** Space between boards */
+        .kanban tbody tr td:not(:first-child) {
+            border-left: .75rem solid transparent;
+        }
+
+        .board {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1rem;
+            background: var(--bg-color);
+            max-width: 300px;
+        }
+        .board-title {
+            text-align: left;
+        }
+        .board-task-count {
+            text-align: right;
+        }
+        .board-task-count .badge {
+            background-color: var(--task-count-bgcolor);
+            color: var(--task-count-color);
+        }
+        .board tbody tr:not(:first-child) td {
+            padding-top: .5rem;
+        }
+
+        .task {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1rem;
+        }
+        .task-title {
+            text-align: left;
+        }
+        .task-status {
+            text-align: right;
+        }
+        .task-status .badge.high {
+            background-color: var(--priority-high-bgcolor);
+            color: var(--priority-high-color);
+        }
+        .task-status .badge.medium {
+            background-color: var(--priority-medium-bgcolor);
+            color: var(--priority-medium-color);
+        }
+        .task-status .badge.low {
+            background-color: var(--priority-low-bgcolor);
+            color: var(--priority-low-color);
+        }
+        .task-description {
+            font-size: 12px;
+            padding-top: 1rem;
+        }
+
+        .badge {
+            padding-top: .2rem;
+            padding-bottom: .2rem;
+            padding-left: .5rem;
+            padding-right: .5rem;
+            border-radius: 10rem;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body class="wallpaper readable">
+    <main>
+        <h1>
+            Kanban Board
+        </h1>
+
+        <table class="kanban">
+            <tbody>
+                <tr>
+                    <td>
+                        <table class="board">
+                            <thead>
+                                <tr>
+                                    <th class="board-title">
+                                        <b>TODO</b>
+                                    </th>
+                                    <th class="board-task-count">
+                                        <span class="badge">2</span>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th colspan="2"><hr></hr></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="2">
+                                        <table class="task">
+                                            <thead>
+                                                <tr>
+                                                    <th class="task-title">
+                                                        <b>Design Homepage</b>
+                                                    </th>
+                                                    <th class="task-status">
+                                                        <span class="badge high">High</span>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="task-description" colspan="2">
+                                                        Create modern and responsive homepage design
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <table class="task">
+                                            <thead>
+                                                <tr>
+                                                    <th class="task-title">
+                                                        <b>Design Homepage</b>
+                                                    </th>
+                                                    <th class="task-status">
+                                                        <span class="badge high">High</span>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="task-description" colspan="2">
+                                                        Create modern and responsive homepage design
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                    <td>
+                        <table class="board">
+                            <thead>
+                                <tr>
+                                    <th class="board-title">
+                                        <b>In Progress</b>
+                                    </th>
+                                    <th class="board-task-count">
+                                        <span class="badge">1</span>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th colspan="2"><hr></hr></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="2">
+                                        <table class="task">
+                                            <thead>
+                                                <tr>
+                                                    <th class="task-title">
+                                                        <b>Implement Authentication</b>
+                                                    </th>
+                                                    <th class="task-status">
+                                                        <span class="badge medium">Medium</span>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="task-description" colspan="2">
+                                                        Add user authentication
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                    <td>
+                    <table class="board">
+                            <thead>
+                                <tr>
+                                    <th class="board-title">
+                                        <b>Done</b>
+                                    </th>
+                                    <th class="board-task-count">
+                                        <span class="badge">1</span>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th colspan="2"><hr></hr></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="2">
+                                        <table class="task">
+                                            <thead>
+                                                <tr>
+                                                    <th class="task-title">
+                                                        <b>Write Documentation</b>
+                                                    </th>
+                                                    <th class="task-status">
+                                                        <span class="badge low">Low</span>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="task-description" colspan="2">
+                                                        Document the API endpoints
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table> 
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <i class="attribution">Photo by fauxels from Pexels</i>
+</body>
+</html>
